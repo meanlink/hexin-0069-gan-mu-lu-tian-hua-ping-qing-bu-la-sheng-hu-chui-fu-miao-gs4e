@@ -43,7 +43,8 @@ def set_pegs(conn, code, form, actor):
 def history(conn, code):
     item = span(conn, code)
     revisions = conn.execute(
-        """SELECT p.*,d.sketch_ref,c.result,c.center_mm,h.signed_by FROM peg_layouts p
+        """SELECT p.*,d.sketch_ref,d.left_mm,d.right_mm,c.result,c.center_mm,
+                  c.voided AS check_voided,h.signed_by FROM peg_layouts p
            LEFT JOIN traced_datums d ON d.layout_id=p.id
            LEFT JOIN flatness_checks c ON c.layout_id=p.id
            LEFT JOIN layout_handoffs h ON h.layout_id=p.id
